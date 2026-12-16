@@ -1,0 +1,5 @@
+package br.com.joaolucas.exams_control.model.enums;
+
+public enum UserRole {
+    ADMIN
+}
