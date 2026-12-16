@@ -27,7 +27,12 @@ public class PatientService {
             throw new ResourceAlreadyExistsException("Número do cartão do SUS, já cadastrado no sistema!");
         }
 
-        Patient newPatient = new Patient(dto.name(), dto.birthDate(), dto.susCard(), dto.phoneNumber());
+        String normalizedCpf = normalizeCpf(dto.cpf());
+        if (normalizedCpf != null && patientRepository.existsByCpf(normalizedCpf)) {
+            throw new ResourceAlreadyExistsException("CPF já cadastrado no sistema!");
+        }
+
+        Patient newPatient = new Patient(dto.name(), dto.birthDate(), dto.susCard(), normalizedCpf, dto.phoneNumber());
 
         return patientRepository.save(newPatient);
     }
@@ -58,11 +63,25 @@ public class PatientService {
         if(patchDTO.susCard() != null){
             patient.setSusCard(patchDTO.susCard());
         }
+        if(patchDTO.cpf() != null){
+            String normalizedCpf = normalizeCpf(patchDTO.cpf());
+            if (normalizedCpf != null && !normalizedCpf.equals(patient.getCpf()) && patientRepository.existsByCpf(normalizedCpf)) {
+                throw new ResourceAlreadyExistsException("CPF já cadastrado no sistema!");
+            }
+            patient.setCpf(normalizedCpf);
+        }
         if(patchDTO.phoneNumber() != null){
             patient.setPhoneNumber(patchDTO.phoneNumber());
         }
 
         patientRepository.save(patient);
         return patient;
+    }
+
+    private String normalizeCpf(String cpf) {
+        if (cpf == null || cpf.isBlank()) {
+            return null;
+        }
+        return cpf.replaceAll("\\D", "");
     }
 }

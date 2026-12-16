@@ -10,5 +10,6 @@ import java.util.UUID;
 @Repository
 public interface PatientRepository extends JpaRepository<Patient, UUID> {
     boolean existsBySusCard(String susCard);
+    boolean existsByCpf(String cpf);
     Optional<Patient> findBySusCard(String susCard);
 }

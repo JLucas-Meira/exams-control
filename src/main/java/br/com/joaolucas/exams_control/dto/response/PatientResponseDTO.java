@@ -10,6 +10,7 @@ public record PatientResponseDTO(
         String name,
         LocalDate birthDate,
         String susCard,
+        String cpf,
         String phoneNumber
 ){
     public static PatientResponseDTO fromEntity(Patient patient) {
@@ -18,6 +19,7 @@ public record PatientResponseDTO(
                 patient.getName(),
                 patient.getBirthDate(),
                 patient.getSusCard(),
+                patient.getCpf(),
                 patient.getPhoneNumber()
         );
     }

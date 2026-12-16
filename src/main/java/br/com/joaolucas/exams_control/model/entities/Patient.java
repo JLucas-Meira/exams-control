@@ -24,6 +24,9 @@ public class Patient {
     @Column(unique = true)
     private String susCard;
 
+    @Column(unique = true)
+    private String cpf;
+
     private String phoneNumber;
 
     @Column(updatable = false)
@@ -34,10 +37,11 @@ public class Patient {
 
     public Patient() {
     }
-    public Patient(String name, LocalDate birthDate, String susCard, String phoneNumber) {
+    public Patient(String name, LocalDate birthDate, String susCard, String cpf, String phoneNumber) {
         this.name = name;
         this.birthDate = birthDate;
         this.susCard = susCard;
+        this.cpf = cpf;
         this.phoneNumber = phoneNumber;
     }
 
@@ -58,6 +62,9 @@ public class Patient {
 
     public String getSusCard() { return susCard; }
     public void setSusCard(String susCard) { this.susCard = susCard; }
+
+    public String getCpf() { return cpf; }
+    public void setCpf(String cpf) { this.cpf = cpf; }
 
     public String getPhoneNumber() { return phoneNumber; }
     public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
